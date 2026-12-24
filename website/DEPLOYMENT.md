@@ -40,16 +40,21 @@ Once you purchase a domain (e.g., `taktrixsystems.com` or `taktrixsystems.in` vi
 
 ---
 
-## 3. Activating Automatic Enquiry Form Delivery (Email + WhatsApp)
+## 3. Activating Automatic Enquiry Form Delivery (Email + Google Sheets + WhatsApp)
 
 `src/components/enquiry-form.js` is pre-configured to:
-1. **Email automatically** via **FormSubmit.co** (`https://formsubmit.co/ajax/rahulshinde23390@gmail.com`) directly to `rahulshinde23390@gmail.com`.
+1. **Email automatically** via **FormSubmit.co** (`https://formsubmit.co/ajax/rahulshinde23390@gmail.com`) with a clean, labeled table template and `Reply-To` set to the customer's email.
 2. **Send via WhatsApp** (`https://wa.me/917588622843?...`) with a pre-filled one-tap button after submission.
+3. **Optionally store every enquiry in Google Sheets + send a branded HTML email** (`website/google-sheets-webhook.gs`).
 
-### One-Time Activation Step
-1. Once your site is live on your hosting URL (e.g., `https://taktrixsystems.com` or `*.pages.dev`), submit one test enquiry on `contact.html`.
+### One-Time FormSubmit Activation
+1. Once your site is live, submit one test enquiry on `contact.html`.
 2. Check **`rahulshinde23390@gmail.com`** for a one-time confirmation email from **FormSubmit** and click **Activate Form**.
-3. From that point onward, every enquiry is delivered straight to your Gmail inbox automatically. (If you ever prefer Web3Forms or Formspree instead, update `FORM_CONFIG` in `src/components/enquiry-form.js`.)
+
+### Optional: Store All Enquiries in Google Sheets (Free, 3 Minutes)
+1. Create a new **Google Sheet** (e.g., *Taktrix Systems Enquiries*).
+2. Open **Extensions → Apps Script** and paste the code from `website/google-sheets-webhook.gs`.
+3. Click **Deploy → New deployment → Web app** (*Execute as: Me*, *Who has access: Anyone*), copy the Web App URL, and paste it into `googleSheetWebhook` in `website/src/components/enquiry-form.js`.
 
 ---
 

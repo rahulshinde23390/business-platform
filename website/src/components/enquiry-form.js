@@ -1,10 +1,13 @@
 /**
  * Form submission configuration.
- * Uses FormSubmit.co AJAX endpoint to deliver enquiries directly to rahulshinde23390@gmail.com
- * with zero backend required, alongside an instant pre-filled WhatsApp (+91 7588622843) option.
+ * 1. Primary email: FormSubmit.co AJAX endpoint sends a clean table email to rahulshinde23390@gmail.com.
+ * 2. Optional Google Sheets + Branded HTML Email: Paste your free Google Apps Script Web App URL
+ *    into `googleSheetWebhook` (see website/google-sheets-webhook.gs & DEPLOYMENT.md) to automatically
+ *    store every enquiry in Google Sheets and receive a styled HTML email.
  */
 const FORM_CONFIG = {
   endpoint: 'https://formsubmit.co/ajax/rahulshinde23390@gmail.com',
+  googleSheetWebhook: '',
   accessKey: '',
   fallbackEmail: 'rahulshinde23390@gmail.com',
   whatsappNumber: '917588622843',
@@ -175,24 +178,48 @@ class TaktrixEnquiryForm extends HTMLElement {
       submitBtn.textContent = 'Submitting...';
 
       try {
+        const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+        // Fire optional Google Sheets + Branded HTML Email webhook if configured
+        const sheetPromise = FORM_CONFIG.googleSheetWebhook
+          ? fetch(FORM_CONFIG.googleSheetWebhook, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...data, submittedAt, sourcePage: window.location.href }),
+            })
+          : null;
+
         if (FORM_CONFIG.endpoint) {
-          const payload = {
-            _subject: `Taktrix Project Enquiry: ${data.companyName} (${data.requiredSolution})`,
+          const formattedPayload = {
+            _subject: `New Project Enquiry — ${data.companyName} (${data.requiredSolution})`,
+            _replyto: data.email,
             _template: 'table',
             _captcha: 'false',
-            ...data,
+            'Customer Name': data.fullName,
+            'Company Name': data.companyName,
+            'Email Address': data.email,
+            'Phone / WhatsApp': data.phone,
+            'Industry': data.businessType,
+            'Required Solution': data.requiredSolution,
+            'Estimated Budget': data.budget || 'Not specified',
+            'Project Description': data.message,
+            'Submitted At (IST)': submittedAt,
+            'Source Page': window.location.href,
           };
 
           const res = await fetch(FORM_CONFIG.endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload),
+            body: JSON.stringify(formattedPayload),
           });
 
+          if (sheetPromise) await Promise.allSettled([sheetPromise]);
           if (!res.ok) throw new Error('Submission failed');
           this.showSuccess(feedback, data);
           form.reset();
         } else {
+          if (sheetPromise) await Promise.allSettled([sheetPromise]);
           this.showSuccess(feedback, data);
           form.reset();
         }
