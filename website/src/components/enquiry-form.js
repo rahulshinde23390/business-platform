@@ -180,19 +180,20 @@ class TaktrixEnquiryForm extends HTMLElement {
       try {
         const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-        // Fire optional Google Sheets + Branded HTML Email webhook if configured
-        const sheetPromise = FORM_CONFIG.googleSheetWebhook
-          ? fetch(FORM_CONFIG.googleSheetWebhook, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...data, submittedAt, sourcePage: window.location.href }),
-            })
-          : null;
-
-        if (FORM_CONFIG.endpoint) {
+        // If Google Apps Script webhook is configured, use it directly (stores in Google Sheets
+        // and sends a custom-branded "Customer Enquiry" email without FormSubmit branding).
+        if (FORM_CONFIG.googleSheetWebhook) {
+          await fetch(FORM_CONFIG.googleSheetWebhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...data, submittedAt, sourcePage: window.location.href }),
+          });
+          this.showSuccess(feedback, data);
+          form.reset();
+        } else if (FORM_CONFIG.endpoint) {
           const formattedPayload = {
-            _subject: `New Project Enquiry — ${data.companyName} (${data.requiredSolution})`,
+            _subject: `Customer Enquiry: ${data.companyName} — ${data.requiredSolution} (${data.fullName})`,
             _replyto: data.email,
             _template: 'table',
             _captcha: 'false',
@@ -214,12 +215,10 @@ class TaktrixEnquiryForm extends HTMLElement {
             body: JSON.stringify(formattedPayload),
           });
 
-          if (sheetPromise) await Promise.allSettled([sheetPromise]);
           if (!res.ok) throw new Error('Submission failed');
           this.showSuccess(feedback, data);
           form.reset();
         } else {
-          if (sheetPromise) await Promise.allSettled([sheetPromise]);
           this.showSuccess(feedback, data);
           form.reset();
         }

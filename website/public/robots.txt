@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taktrixsystems.com/sitemap.xml
+Sitemap: https://taktrix.in/sitemap.xml

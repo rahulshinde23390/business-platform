@@ -81,8 +81,9 @@ function doPost(e) {
 
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
+      name: 'Taktrix Systems — Customer Enquiry',
       replyTo: data.email || NOTIFY_EMAIL,
-      subject: `New Project Enquiry: ${data.companyName || data.fullName} (${data.requiredSolution || 'Custom Software'})`,
+      subject: `Customer Enquiry: ${data.companyName || data.fullName} — ${data.requiredSolution || 'Custom Software'}`,
       htmlBody: htmlBody,
     });
 
