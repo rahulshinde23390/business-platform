@@ -40,26 +40,16 @@ Once you purchase a domain (e.g., `taktrixsystems.com` or `taktrixsystems.in` vi
 
 ---
 
-## 3. Activating Automatic Enquiry Form Delivery
+## 3. Activating Automatic Enquiry Form Delivery (Email + WhatsApp)
 
-Currently, `src/components/enquiry-form.js` validates all inputs and prepares instant **WhatsApp** and **Email (`mailto:`)** submission links if no external form endpoint is configured.
+`src/components/enquiry-form.js` is pre-configured to:
+1. **Email automatically** via **FormSubmit.co** (`https://formsubmit.co/ajax/rahulshinde23390@gmail.com`) directly to `rahulshinde23390@gmail.com`.
+2. **Send via WhatsApp** (`https://wa.me/917588622843?...`) with a pre-filled one-tap button after submission.
 
-To receive form submissions **automatically via email** without building a backend:
-
-1. Create a free account at **[Web3Forms](https://web3forms.com/)** (250 free submissions/month) and generate an Access Key for `hello@taktrixsystems.com`.
-2. Open `website/src/components/enquiry-form.js` and update `FORM_CONFIG`:
-   ```js
-   const FORM_CONFIG = {
-     endpoint: 'https://api.web3forms.com/submit',
-     accessKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
-     fallbackEmail: 'hello@taktrixsystems.com',
-     whatsappNumber: '919823000000', // Replace with your business WhatsApp number
-   };
-   ```
-3. Also update the placeholder phone number (`+91 98230 00000`), office address, and email in:
-   - `src/components/site-footer.js`
-   - `contact.html`
-   - `index.html` (JSON-LD `LocalBusiness` schema)
+### One-Time Activation Step
+1. Once your site is live on your hosting URL (e.g., `https://taktrixsystems.com` or `*.pages.dev`), submit one test enquiry on `contact.html`.
+2. Check **`rahulshinde23390@gmail.com`** for a one-time confirmation email from **FormSubmit** and click **Activate Form**.
+3. From that point onward, every enquiry is delivered straight to your Gmail inbox automatically. (If you ever prefer Web3Forms or Formspree instead, update `FORM_CONFIG` in `src/components/enquiry-form.js`.)
 
 ---
 

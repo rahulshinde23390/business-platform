@@ -11,8 +11,10 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         about: resolve(__dirname, 'about.html'),
+        services: resolve(__dirname, 'services.html'),
         solutions: resolve(__dirname, 'solutions.html'),
         industries: resolve(__dirname, 'industries.html'),
+        technology: resolve(__dirname, 'technology.html'),
         whyUs: resolve(__dirname, 'why-us.html'),
         contact: resolve(__dirname, 'contact.html'),
       },

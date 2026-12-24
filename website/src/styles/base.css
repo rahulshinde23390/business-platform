@@ -12,7 +12,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
@@ -26,25 +26,25 @@ svg {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-heading);
-  line-height: 1.18;
+  line-height: 1.22;
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--color-navy-900);
+  color: var(--color-navy-950);
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.15rem);
-  font-weight: 800;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
 }
 
 p {
@@ -112,7 +112,7 @@ textarea {
 }
 
 .section {
-  padding-block: 72px;
+  padding-block: 56px;
 }
 
 .section--alt {
@@ -136,8 +136,8 @@ textarea {
 }
 
 .section-header {
-  max-width: 720px;
-  margin-bottom: 44px;
+  max-width: 680px;
+  margin-bottom: 36px;
 }
 
 .section-header--center {
@@ -149,16 +149,29 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-accent);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-accent-bright), var(--color-teal-bright));
+  flex-shrink: 0;
+}
+
+.section-header--center .eyebrow {
+  justify-content: center;
 }
 
 .lead {
-  font-size: 1.125rem;
+  font-size: 0.975rem;
   line-height: 1.65;
   color: var(--color-text-secondary);
 }
@@ -180,21 +193,35 @@ textarea {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .grid--3,
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   .section {
-    padding-block: 52px;
+    padding-block: 44px;
   }
 
   .grid--2,
   .grid--3,
   .grid--4 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .section {
+    padding-block: 36px;
+  }
+
+  .section-header {
+    margin-bottom: 26px;
   }
 }

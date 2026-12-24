@@ -1,9 +1,10 @@
 const NAV_ITEMS = [
   { href: './index.html', label: 'Home', key: 'home' },
-  { href: './about.html', label: 'About Us', key: 'about' },
+  { href: './about.html', label: 'About', key: 'about' },
+  { href: './services.html', label: 'Services', key: 'services' },
   { href: './solutions.html', label: 'Solutions', key: 'solutions' },
   { href: './industries.html', label: 'Industries', key: 'industries' },
-  { href: './why-us.html', label: 'Why Us', key: 'why-us' },
+  { href: './technology.html', label: 'Technology', key: 'technology' },
   { href: './contact.html', label: 'Contact', key: 'contact' },
 ];
 
@@ -23,7 +24,7 @@ class TaktrixHeader extends HTMLElement {
             <img src="./public/logo.svg" alt="Taktrix Systems Logo" class="brand__logo" width="42" height="42" />
             <span class="brand__text">
               <span class="brand__name">Taktrix Systems</span>
-              <span class="brand__tagline">Engineered for Every Cycle</span>
+              <span class="brand__tagline">Custom Software &amp; Automation</span>
             </span>
           </a>
 
@@ -32,7 +33,7 @@ class TaktrixHeader extends HTMLElement {
           </nav>
 
           <div class="site-header__cta">
-            <a href="./contact.html#enquiry" class="btn btn--primary btn--sm">Book Free Demo</a>
+            <a href="./contact.html#enquiry" class="btn btn--primary btn--sm">Discuss Your Project</a>
             <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -45,7 +46,7 @@ class TaktrixHeader extends HTMLElement {
       </header>
       <div id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
         ${navLinks}
-        <a href="./contact.html#enquiry" class="btn btn--primary" style="margin-top: 8px;">Book Free Plant Assessment</a>
+        <a href="./contact.html#enquiry" class="btn btn--primary" style="margin-top: 8px;">Discuss Your Project</a>
       </div>
     `;
 

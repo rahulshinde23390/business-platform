@@ -1,22 +1,25 @@
 class TaktrixCtaBanner extends HTMLElement {
   connectedCallback() {
     const title =
-      this.getAttribute('title') || 'Ready to Eliminate Paperwork and Track Every Cycle?';
+      this.getAttribute('title') ||
+      "Have a Business Challenge? Let's Find the Right Software Solution.";
     const subtitle =
       this.getAttribute('subtitle') ||
-      'Book a 30-minute live demo or an on-site plant assessment at your factory in Pune or across Maharashtra.';
+      'You don\u2019t need to know the technical solution before contacting us. Simply explain your current business process, challenges, or repetitive tasks. We will help evaluate your requirements and identify opportunities for automation and customized software development.';
 
     this.innerHTML = `
-      <section class="section section--dark">
-        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px;">
-          <div style="max-width: 660px;">
-            <span class="badge badge--dark" style="margin-bottom: 14px;">Zero-Obligation Plant Assessment</span>
-            <h2 style="margin-bottom: 10px;">${title}</h2>
-            <p style="margin-bottom: 0;">${subtitle}</p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-            <a href="./contact.html#enquiry" class="btn btn--primary btn--lg">Schedule a Meeting</a>
-            <a href="./solutions.html" class="btn btn--outline-light btn--lg">Explore Solutions</a>
+      <section class="section">
+        <div class="container">
+          <div class="consult-box">
+            <div style="max-width: 680px;">
+              <span class="badge badge--dark" style="margin-bottom: 14px;">Business Consultation</span>
+              <h2>${title}</h2>
+              <p>${subtitle}</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="./contact.html#enquiry" class="btn btn--primary btn--lg">Let's Discuss Your Requirements</a>
+              <a href="https://wa.me/917588622843?text=Hello%20Taktrix%20Systems%2C%20I%20would%20like%20to%20discuss%20our%20business%20software%20requirements." target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--lg">WhatsApp Direct</a>
+            </div>
           </div>
         </div>
       </section>
