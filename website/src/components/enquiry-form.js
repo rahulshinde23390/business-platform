@@ -58,7 +58,7 @@ class TaktrixEnquiryForm extends HTMLElement {
 
           <div class="form-group">
             <label class="form-label" for="phone">Phone Number <span>*</span></label>
-            <input class="form-control" id="phone" name="phone" type="tel" placeholder="e.g., +91 98230 12345" required autocomplete="tel" />
+            <input class="form-control" id="phone" name="phone" type="tel" placeholder="e.g., +91 98XXX XXXXX" required autocomplete="tel" />
             <span class="form-error" data-error-for="phone"></span>
           </div>
 
