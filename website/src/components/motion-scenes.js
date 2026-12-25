@@ -18,19 +18,19 @@ class TaktrixSceneValue extends HTMLElement {
           <div class="scene-hud-top">
             <span class="scene-hud-pill">
               <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-              Live Transformation
+              Operational Visibility
             </span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">+24% Productivity ✓</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">Real-Time KPIs</span>
           </div>
 
           <div class="scene-hud-bottom">
-            <span class="scene-hud-pill">Before: Paper Chaos</span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">After: Calm KPI Clarity</span>
+            <span class="scene-hud-pill">Manual Registers</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">Unified Digital Control</span>
           </div>
         </div>
         <figcaption class="illustration-caption">
-          <span>Story: Paper Overload &rarr; Calm Owner Clarity</span>
-          <span class="badge">Mini Movie</span>
+          <span>From Manual Tracking to Real-Time Operational Clarity</span>
+          <span class="badge">Business Value</span>
         </figcaption>
       </figure>
     `;
@@ -53,18 +53,18 @@ class TaktrixSceneDeliverables extends HTMLElement {
           <div class="scene-hud-top">
             <span class="scene-hud-pill">
               <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-              Cloud Hosting + SSL
+              Cloud Architecture
             </span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">99.9% Uptime ✓</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">SSL &amp; Role Security</span>
           </div>
 
           <div class="scene-hud-bottom">
-            <span class="scene-hud-pill">Custom Web App</span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">1-on-1 Developer Support</span>
+            <span class="scene-hud-pill">Custom Web Application</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">Managed Deployment &amp; Support</span>
           </div>
         </div>
         <figcaption class="illustration-caption">
-          <span>Story: Build &rarr; Host &rarr; Launch Together</span>
+          <span>Full-Lifecycle Delivery: Design, Build, Deploy &amp; Support</span>
           <span class="badge">End-to-End</span>
         </figcaption>
       </figure>
@@ -88,19 +88,19 @@ class TaktrixSceneWorkflow extends HTMLElement {
           <div class="scene-hud-top">
             <span class="scene-hud-pill">
               <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-              01 Operator Input
+              01 Floor Capture
             </span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">02 Approved &amp; Audited ✓</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">02 Supervisor Approval</span>
           </div>
 
           <div class="scene-hud-bottom">
-            <span class="scene-hud-pill">Real-Time Sync</span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">03 Live Owner KPIs</span>
+            <span class="scene-hud-pill">Action-Level Audit Trail</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">03 Management Dashboards</span>
           </div>
         </div>
         <figcaption class="illustration-caption">
-          <span>Story: Operator &rarr; Supervisor &rarr; Live KPIs</span>
-          <span class="badge">3-Act Story</span>
+          <span>Structured Execution: Capture, Authorize, Audit &amp; Report</span>
+          <span class="badge">Workflow</span>
         </figcaption>
       </figure>
     `;
@@ -123,20 +123,20 @@ class TaktrixSceneIndustries extends HTMLElement {
           <div class="scene-hud-top">
             <span class="scene-hud-pill">
               <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-              Connected Teams
+              Cross-Industry Solutions
             </span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">Pune &amp; Maharashtra ✓</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">Tailored Architecture</span>
           </div>
 
           <div class="scene-hud-bottom">
-            <span class="scene-hud-pill">CNC Workshops</span>
-            <span class="scene-hud-pill">Material &amp; Job-Work</span>
-            <span class="scene-hud-pill scene-hud-pill--emerald">Local Business Apps</span>
+            <span class="scene-hud-pill">Manufacturing</span>
+            <span class="scene-hud-pill">Trading &amp; Logistics</span>
+            <span class="scene-hud-pill scene-hud-pill--emerald">Services &amp; SMEs</span>
           </div>
         </div>
         <figcaption class="illustration-caption">
-          <span>Teams Connected Across Pune &amp; Maharashtra</span>
-          <span class="badge">Live Network</span>
+          <span>Connected Systems Across Manufacturing, Trade &amp; Services</span>
+          <span class="badge">Multi-Domain</span>
         </figcaption>
       </figure>
     `;

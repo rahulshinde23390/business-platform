@@ -22,8 +22,8 @@ class TaktrixPulsePreview extends HTMLElement {
       <aside class="shopfloor-card shopfloor-card--interactive" aria-label="Interactive Taktrix Pulse Demo">
         <div class="shopfloor-card__top">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-weight: 700; color: #fff;">Taktrix Pulse</span>
-            <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">Interactive Demo</span>
+            <span style="font-weight: 700; color: #fff;">DPMS &bull; Execution Console</span>
+            <span style="font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);">Interactive Preview</span>
           </div>
           <span class="status-dot">
             <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
